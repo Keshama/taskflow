@@ -1,5 +1,6 @@
-import { useState } from 'react';
+
 import { NavLink, Outlet } from 'react-router';
+import { Suspense, useState } from 'react';
 
 const menu = [
   { to: '/', label: 'Dashboard' },
@@ -42,7 +43,9 @@ export default function Layout() {
           <span className="font-medium text-slate-700">Kelola tugasmu</span>
         </header>
         <main className="mx-auto max-w-5xl p-4 md:p-8">
-          <Outlet />
+          <Suspense fallback={<p>Memuat...</p>}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>

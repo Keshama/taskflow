@@ -1,7 +1,7 @@
 import TaskList from '../components/TaskList';
 import { Card, PageTitle } from '../components/ui';
 import { useFetch } from '../hooks/useFetch';
-
+import { countCompletedTasks } from '../utils/taskUtils';
 const STATS = [
   ['total', 'Total'],
   ['todo', 'To Do'],
@@ -27,6 +27,9 @@ export default function DashboardPage() {
         ))}
       </div>
       <h2 className="mb-3 font-semibold">Tugas terbaru</h2>
+      <p className="mb-3 text-sm text-slate-500">
+        {countCompletedTasks(recent.data?.data)} tugas terbaru sudah selesai
+      </p>
       {recent.loading ? <p>Memuat...</p> : <TaskList tasks={recent.data?.data ?? []} />}
     </>
   );

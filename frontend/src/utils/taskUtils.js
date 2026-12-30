@@ -11,7 +11,7 @@ export function validateTask(task) {
     if (!valid) errors.dueDate = 'Deadline tidak valid';
   }
 
-  return errors; // objek kosong berarti valid
+  return errors; 
 }
 
 export function filterTasks(tasks, { search = '', status = '', priority = '' } = {}) {
