@@ -19,8 +19,8 @@ export default function TaskForm({ initial = {}, onSubmit, loading }) {
     <Card>
       <form onSubmit={handleSubmit} className="space-y-4">
         {Object.values(errors).map((message) => (
-  <p key={message} className="text-sm text-red-600">{message}</p>
-))}
+          <p key={message} className="text-sm text-red-600">{message}</p>
+        ))}
         <Input label="Judul" name="title" required maxLength={150} defaultValue={initial.title} />
         <Textarea label="Deskripsi" name="description" maxLength={2000} defaultValue={initial.description ?? ''} />
         <div className="grid gap-4 sm:grid-cols-3">

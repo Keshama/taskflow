@@ -13,5 +13,6 @@ export function databaseOptions(env: NodeJS.ProcessEnv): DataSourceOptions {
     ssl: env.DATABASE_SSL === 'true',
     entities: [User, Task],
     synchronize: false,
+    extra: { max: 3 },
   };
 }

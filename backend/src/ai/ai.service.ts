@@ -33,7 +33,7 @@ export class AiService {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          model: 'openai/gpt-oss-20b',
+          model: this.config.get<string>('GROQ_MODEL') ?? 'openai/gpt-oss-20b',
           response_format: { type: 'json_object' },
           reasoning_effort: 'low',
           temperature: 0.2,
