@@ -7,7 +7,7 @@ import { validateEnv } from './config/env.validation';
 import { databaseOptions } from './database/database.options';
 import { AuthModule } from './auth/auth.module';
 import { TasksModule } from './tasks/tasks.module';
-
+import { AiModule } from './ai/ai.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
@@ -16,6 +16,7 @@ import { TasksModule } from './tasks/tasks.module';
     }),
     AuthModule,
     TasksModule,
+    AiModule
   ],
   controllers: [AppController],
   providers: [AppService],

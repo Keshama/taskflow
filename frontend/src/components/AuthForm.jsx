@@ -1,12 +1,24 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
+import { useAuth } from '../context/AuthContext';
 import { Button, Card, Input } from './ui';
 
-export default function AuthForm({ mode, onSubmit, error, loading }) {
+export default function AuthForm({ mode }) {
   const isRegister = mode === 'register';
+  const { authenticate } = useAuth();
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    onSubmit?.(Object.fromEntries(new FormData(event.target)));
+    setError('');
+    setLoading(true);
+    try {
+      await authenticate(mode, Object.fromEntries(new FormData(event.target)));
+    } catch (err) {
+      setError(err.message);
+      setLoading(false);
+    }
   }
 
   return (
